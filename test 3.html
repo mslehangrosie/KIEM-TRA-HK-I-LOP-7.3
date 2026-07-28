@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề Thi Học Kỳ I - Tiếng Anh 7 | Ms Lê Hằng English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==================== GLOBAL STYLES & ANIMATED GRADIENT BACKGROUND ==================== */
+    :root {
+      --primary: #8854C0;
+      --secondary: #FDCB6E;
+      --accent: #00C9A7;
+      --correct: #00D26A;
+      --correct-shadow: #00A352;
+      --wrong: #FF4757;
+      --wrong-shadow: #D63031;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-main: #2D3436;
+      --text-muted: #636E72;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #8854C0, #a29bfe, #FDCB6E, #00C9A7, #ff7675);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: var(--text-main);
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px 12px;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* FLOATING BACKGROUND PATTERNS (SVG OVERLAY) */
+    .bg-patterns {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .pattern-item {
+      position: absolute;
+      opacity: 0.25;
+      animation: floatItem 12s infinite linear;
+    }
+
+    .pattern-item:nth-child(1) { top: 10%; left: 10%; animation-duration: 14s; width: 45px; }
+    .pattern-item:nth-child(2) { top: 70%; left: 80%; animation-duration: 18s; width: 60px; }
+    .pattern-item:nth-child(3) { top: 40%; left: 85%; animation-duration: 10s; width: 35px; }
+    .pattern-item:nth-child(4) { top: 80%; left: 15%; animation-duration: 16s; width: 50px; }
+    .pattern-item:nth-child(5) { top: 25%; left: 70%; animation-duration: 13s; width: 40px; }
+
+    @keyframes floatItem {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-30px) rotate(180deg) scale(1.1); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
+
+    /* ==================== LAYOUT & CONTAINER ==================== */
+    .app-container {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HEADER */
+    .header-banner {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .teacher-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      letter-spacing: 0.5px;
+    }
+
+    .quiz-title {
+      color: #FFF;
+      font-size: 26px;
+      font-weight: 900;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      margin-top: 6px;
+    }
+
+    /* WARNING BOX */
+    .warning-box {
+      background: #FFF3BF;
+      border: 3px solid #FFE066;
+      border-left: 8px solid #FF922B;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      animation: pulseAlert 2s infinite alternate;
+    }
+
+    @keyframes pulseAlert {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.01); }
+    }
+
+    .warning-title {
+      color: #D9480F;
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .warning-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #495057;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .warning-highlight {
+      color: #C92A2A;
+      font-weight: 900;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* FLOATING PROGRESS BAR */
+    .sticky-progress {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border: 2px solid #E9ECEF;
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      height: 14px;
+      background: #E9ECEF;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00C9A7, #00D26A);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .score-badge {
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 4px 14px;
+      border-radius: 15px;
+      white-space: nowrap;
+    }
+
+    /* SECTION HEADER CARDS */
+    .section-card {
+      background: linear-gradient(135deg, #6C5CE7, #a29bfe);
+      color: white;
+      padding: 16px 20px;
+      border-radius: 20px;
+      margin: 25px 0 15px 0;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 6px 15px rgba(108, 92, 231, 0.3);
+      line-height: 1.4;
+    }
+
+    /* QUESTION CARD */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 3px solid #FFF;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .question-number {
+      display: inline-block;
+      background: #EBE4FF;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2D3436;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .question-text u {
+      color: #FF4757;
+      text-decoration: underline;
+      font-weight: 900;
+    }
+
+    /* PASSAGE DISPLAY */
+    .passage-box {
+      background: #F8F9FA;
+      border: 2px dashed #CED4DA;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #495057;
+    }
+
+    /* OPTIONS GRID */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #FFFFFF;
+      border: 3px solid #E9ECEF;
+      border-bottom: 6px solid #CED4DA;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #495057;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      outline: none;
+      position: relative;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #B197FC;
+      border-bottom-color: #845EF7;
+      background: #F8F0FF;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 3px;
+    }
+
+    .option-prefix {
+      width: 28px;
+      height: 28px;
+      background: #E9ECEF;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: #495057;
+    }
+
+    /* BUTTON STATES AFTER ANSWER */
+    .option-btn.correct {
+      background: #E6FCF5 !important;
+      border-color: var(--correct) !important;
+      border-bottom-color: var(--correct-shadow) !important;
+      color: #087F5B !important;
+    }
+
+    .option-btn.correct .option-prefix {
+      background: var(--correct);
+      color: white;
+    }
+
+    .option-btn.wrong {
+      background: #FFF5F5 !important;
+      border-color: var(--wrong) !important;
+      border-bottom-color: var(--wrong-shadow) !important;
+      color: #C92A2A !important;
+      animation: shake 0.4s ease;
+    }
+
+    .option-btn.wrong .option-prefix {
+      background: var(--wrong);
+      color: white;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* EXPLANATION BOX */
+    .explanation-box {
+      margin-top: 18px;
+      background: #F1F3F5;
+      border-radius: 16px;
+      padding: 16px;
+      border-left: 6px solid var(--primary);
+      display: none;
+      animation: slideDown 0.3s ease-out forwards;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-header {
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-step {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #343A40;
+      margin-bottom: 6px;
+    }
+
+    .exp-step strong {
+      color: #1864AB;
+    }
+
+    /* CUSTOM VISUAL SIGNS (CSS CREATED SIGNS FOR Q29 & Q30) */
+    .sign-display {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .notice-board {
+      background: #FFF9DB;
+      border: 4px solid #F59F00;
+      border-radius: 12px;
+      padding: 15px 25px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .notice-board .notice-head {
+      color: #E67700;
+      font-weight: 900;
+      font-size: 16px;
+      border-bottom: 2px solid #FCC419;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .notice-board .notice-body {
+      font-weight: 800;
+      font-size: 14px;
+      color: #364FC7;
+    }
+
+    .grass-sign {
+      background: #E6FCF5;
+      border: 4px solid #099268;
+      border-radius: 50px;
+      padding: 12px 24px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grass-sign .icon-no {
+      font-size: 28px;
+    }
+
+    .grass-sign .sign-text {
+      color: #087F5B;
+      font-weight: 900;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    /* SUBMIT BUTTON */
+    .submit-section {
+      text-align: center;
+      margin: 35px 0 50px 0;
+    }
+
+    .btn-submit {
+      background: linear-gradient(180deg, #00D26A 0%, #00B058 100%);
+      color: white;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 16px 45px;
+      border: none;
+      border-bottom: 6px solid #008A45;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,210,106,0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 25px rgba(0,210,106,0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* RESULT MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 28px;
+      padding: 30px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+      background: linear-gradient(135deg, #FDCB6E, #FF7675);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 15px auto;
+      box-shadow: 0 8px 20px rgba(253, 203, 110, 0.4);
+    }
+
+    .score-num {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-total {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .teacher-feedback {
+      background: #F1F3F5;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 15px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #343A40;
+      line-height: 1.5;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING PATTERNS BACKGROUND -->
+  <div class="bg-patterns">
+    <svg class="pattern-item" viewBox="0 0 24 24" fill="#FFF"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    <svg class="pattern-item" viewBox="0 0 24 24" fill="#FFF"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <svg class="pattern-item" viewBox="0 0 24 24" fill="#FFF"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="pattern-item" viewBox="0 0 24 24" fill="#FFF"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+    <svg class="pattern-item" viewBox="0 0 24 24" fill="#FFF"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 20.3c-.2.2-.2.51 0 .71.2.2.51.2.71 0l2.76-2.76C9.35 18.77 10.63 19 12 19c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <div class="header-banner">
+      <div class="teacher-tag">Giáo viên tạo: Ms Lê Hằng English</div>
+      <h1 class="quiz-title">ĐỀ THI HỌC KÌ I – TIẾNG ANH 7 (2024 - 2025)</h1>
+    </div>
+
+    <!-- WARNING REMINDER BOX -->
+    <div class="warning-box">
+      <div class="warning-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+      <div class="warning-text">
+        Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.
+        <br>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+        <span class="warning-highlight">* Kéo tới đâu, làm tới đó! *</span>
+      </div>
+    </div>
+
+    <!-- STICKY PROGRESS BAR -->
+    <div class="sticky-progress">
+      <span style="font-weight: 800; color: var(--primary);">Tiến độ làm bài:</span>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="score-badge" id="score-counter">Đã làm: 0/40</div>
+    </div>
+
+    <!-- QUESTIONS CONTAINER -->
+    <div id="questions-container"></div>
+
+    <!-- SUBMIT SECTION -->
+    <div class="submit-section">
+      <button class="btn-submit" onclick="submitExam()">NỘP BÀI THI ✨</button>
+    </div>
+
+  </div>
+
+  <!-- RESULT POPUP MODAL -->
+  <div class="modal-overlay" id="result-modal">
+    <div class="modal-card">
+      <div class="modal-title">Kết Quả Bài Thi</div>
+      <div class="score-circle">
+        <span class="score-num" id="final-score">0</span>
+        <span class="score-total">/ 40 Câu</span>
+      </div>
+      <div class="teacher-feedback" id="teacher-feedback-text"></div>
+      <button class="btn-close-modal" onclick="closeModal()">Xem lại đáp án 📖</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== WEB AUDIO API (NO EXTERNAL SOUND FILES NEEDED) ==================== */
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+    }
+
+    // Correct Sound (Ding)
+    function playCorrectSound() {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+      osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.3); // C6
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    // Wrong Sound (Buzzer / Teo teo teo)
+    function playWrongSound() {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+      osc.frequency.setValueAtTime(164.81, audioCtx.currentTime + 0.15); // E3
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.35);
+    }
+
+    /* ==================== CONFETTI EFFECT (CANVAS) ==================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function triggerConfetti() {
+      confettiParticles = [];
+      const colors = ['#8854C0', '#FDCB6E', '#00C9A7', '#FF4757', '#00D26A'];
+      for (let i = 0; i < 70; i++) {
+        confettiParticles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2,
+          r: Math.random() * 8 + 4,
+          dx: (Math.random() - 0.5) * 12,
+          dy: (Math.random() - 0.5) * 12 - 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10,
+          tiltAngle: 0,
+          tiltAngleIncremental: Math.random() * 0.1 + 0.05
+        });
+      }
+      renderConfetti();
+    }
+
+    function renderConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p, index) => {
+        p.tiltAngle += p.tiltAngleIncremental;
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.2; // gravity
+        p.tilt = Math.sin(p.tiltAngle) * 15;
+
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+        ctx.stroke();
+
+        if (p.y > confettiCanvas.height) {
+          confettiParticles.splice(index, 1);
+        }
+      });
+
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(renderConfetti);
+      }
+    }
+
+    /* ==================== QUESTION DATA (100% COMPLETE & ACCURATE) ==================== */
+    const rawQuestionsData = [
+      // PHONETICS (1-2)
+      {
+        id: 1,
+        section: "I. PHONETICS & STRESS",
+        question: "Mark the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        qText: "Question 1:",
+        options: ["ma<u>ch</u>ine", "tea<u>ch</u>er", "ex<u>ch</u>ange", "lun<u>ch</u>"],
+        correct: 0,
+        exp: {
+          step1: "A. ma<u>ch</u>ine /məˈʃiːn/ (phần gạch chân phát âm là /ʃ/)\nB. tea<u>ch</u>er /ˈtiː.tʃər/ (phần gạch chân phát âm là /tʃ/)\nC. ex<u>ch</u>ange /ɪksˈtʃeɪndʒ/ (phần gạch chân phát âm là /tʃ/)\nD. lun<u>ch</u> /lʌntʃ/ (phần gạch chân phát âm là /tʃ/)",
+          step2: "Dịch nghĩa: machine (máy móc), teacher (giáo viên), exchange (trao đổi), lunch (bữa trưa).",
+          step3: "Đáp án A phát âm là /ʃ/, khác với 3 đáp án còn lại đều phát âm là /tʃ/.",
+          step4: "Các đáp án B, C, D đều tuân theo quy tắc phát âm 'ch' thông thường là /tʃ/."
+        }
+      },
+      {
+        id: 2,
+        section: "I. PHONETICS & STRESS",
+        question: "Mark the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        qText: "Question 2:",
+        options: ["play<u>ed</u>", "watch<u>ed</u>", "look<u>ed</u>", "miss<u>ed</u>"],
+        correct: 0,
+        exp: {
+          step1: "A. play<u>ed</u> /pleɪd/ (đuôi -ed phát âm là /d/ do đứng sau âm hữu thanh /eɪ/)\nB. watch<u>ed</u> /wɒtʃt/ (đuôi -ed phát âm là /t/ do đứng sau âm vô thanh /tʃ/)\nC. look<u>ed</u> /lʊkt/ (đuôi -ed phát âm là /t/ do đứng sau âm vô thanh /k/)\nD. miss<u>ed</u> /mɪst/ (đuôi -ed phát âm là /t/ do đứng sau âm vô thanh /s/)",
+          step2: "Dịch nghĩa: played (đã chơi), watched (đã xem), looked (đã nhìn), missed (đã nhung/nhớ/nhỡ).",
+          step3: "Đáp án A có đuôi -ed được phát âm là /d/, khác biệt hoàn toàn với B, C, D phát âm là /t/.",
+          step4: "B, C, D đều kết thúc bằng các âm vô thanh (ch, k, ss) nên khi thêm -ed sẽ đọc thành /t/."
+        }
+      },
+      // STRESS (3-4)
+      {
+        id: 3,
+        section: "I. PHONETICS & STRESS",
+        question: "Mark the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.",
+        qText: "Question 3:",
+        options: ["event", "talent", "flower", "money"],
+        correct: 0,
+        exp: {
+          step1: "A. event /ɪˈvent/ (trọng âm rơi vào âm tiết thứ 2)\nB. talent /ˈtæl.ənt/ (trọng âm rơi vào âm tiết thứ 1)\nC. flower /ˈflaʊ.ər/ (trọng âm rơi vào âm tiết thứ 1)\nD. money /ˈmʌn.i/ (trọng âm rơi vào âm tiết thứ 1)",
+          step2: "Dịch nghĩa: event (sự kiện), talent (tài năng), flower (bông hoa), money (tiền).",
+          step3: "Đáp án A có trọng âm nhấn vào âm tiết thứ 2, trong khi B, C, D đều có trọng âm rơi vào âm tiết thứ 1.",
+          step4: "'event' là danh từ đặc biệt có trọng âm ở âm tiết 2."
+        }
+      },
+      {
+        id: 4,
+        section: "I. PHONETICS & STRESS",
+        question: "Mark the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.",
+        qText: "Question 4:",
+        options: ["children", "kitchen", "poster", "donate"],
+        correct: 3,
+        exp: {
+          step1: "A. children /ˈtʃɪl.drən/ (trọng âm âm tiết 1)\nB. kitchen /ˈkɪtʃ.ən/ (trọng âm âm tiết 1)\nC. poster /ˈpəʊ.stər/ (trọng âm âm tiết 1)\nD. donate /dəʊˈneɪt/ (trọng âm âm tiết 2)",
+          step2: "Dịch nghĩa: children (trẻ em), kitchen (nhà bếp), poster (áp phích), donate (quyên góp).",
+          step3: "Đáp án D 'donate' là động từ 2 âm tiết nên trọng âm rơi vào âm tiết thứ 2.",
+          step4: "A, B, C là các danh từ 2 âm tiết nên trọng âm nhấn ở âm tiết 1."
+        }
+      },
+      // VOCABULARY & GRAMMAR (5-12)
+      {
+        id: 5,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "Mona Lisa is a famous ______ by Leonardo da Vinci.",
+        qText: "Question 5:",
+        options: ["puppet", "artist", "portrait", "statues"],
+        correct: 2,
+        exp: {
+          step1: "A. puppet (n): múa rối/con rối\nB. artist (n): họa sĩ\nC. portrait (n): bức chân dung\nD. statues (n số nhiều): các bức tượng",
+          step2: "Dịch câu: Bức tranh Mona Lisa là một bức chân dung nổi tiếng của Leonardo da Vinci.",
+          step3: "Mona Lisa là một bức tranh vẽ chân dung người phụ nữ -> chọn 'portrait'. Đằng trước có mạo từ 'a' nên dùng danh từ số ít.",
+          step4: "'statues' sai vì là số nhiều; 'artist' sai vì Mona Lisa không phải họa sĩ; 'puppet' không đúng ngữ cảnh."
+        }
+      },
+      {
+        id: 6,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "______ money did you bring for travelling?",
+        qText: "Question 6:",
+        options: ["How much", "How many", "Are there", "Were there"],
+        correct: 0,
+        exp: {
+          step1: "A. How much + N không đếm được: Hỏi số lượng bao nhiêu\nB. How many + N số nhiều đếm được: Hỏi số lượng bao nhiêu\nC. Are there: Có... phải không (hiện tại)\nD. Were there: Có... phải không (quá khứ)",
+          step2: "Dịch câu: Bạn đã mang theo bao nhiêu tiền để đi du lịch?",
+          step3: "'money' là danh từ không đếm được, câu hỏi số lượng đi với N không đếm được bắt buộc phải dùng 'How much'.",
+          step4: "'How many' chỉ đi với danh từ đếm được số nhiều."
+        }
+      },
+      {
+        id: 7,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "There is ______ tofu, but there aren’t ______ sandwiches.",
+        qText: "Question 7:",
+        options: ["some / some", "any / any", "some / any", "any / some"],
+        correct: 2,
+        exp: {
+          step1: "A. some / some: không dùng 'some' cho câu phủ định\nB. any / any: không dùng 'any' trong câu khẳng định thường\nC. some / any: đúng quy tắc ngữ pháp\nD. any / some: ngược quy tắc",
+          step2: "Dịch câu: Có một ít đậu phụ, nhưng không còn cái bánh mì kẹp nào.",
+          step3: "'some' dùng trong câu khẳng định ('There is some tofu'), 'any' dùng trong câu phủ định ('aren't any sandwiches').",
+          step4: "Tuân theo đúng quy tắc cơ bản: Khẳng định dùng Some - Phủ định và Nghi vấn dùng Any."
+        }
+      },
+      {
+        id: 8,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "Our school uniform is ______ as yours. Both are black and white.",
+        qText: "Question 8:",
+        options: ["different", "more beautiful", "as black", "the same"],
+        correct: 3,
+        exp: {
+          step1: "A. different (different from: khác với)\nB. more beautiful (more beautiful than: đẹp hơn)\nC. as black (as black as: đen như)\nD. the same (the same as: giống với)",
+          step2: "Dịch câu: Đồng phục trường chúng tớ giống hệt đồng phục của bạn. Cả hai đều màu đen và trắng.",
+          step3: "Cấu trúc so sánh bằng/giống nhau: 'the same as' (giống hệt như). Câu phía sau nhấn mạnh 'Both are black and white'.",
+          step4: "'different' đi với 'from'; 'more beautiful' đi với 'than'."
+        }
+      },
+      {
+        id: 9,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "For breakfast, Nam usually has two ______ of bread and a glass of milk.",
+        qText: "Question 9:",
+        options: ["loaf", "loaves", "piece", "bars"],
+        correct: 1,
+        exp: {
+          step1: "A. loaf (n số ít): ổ bánh mì\nB. loaves (n số nhiều của loaf): các ổ bánh mì\nC. piece (n số ít): mẩu/miếng\nD. bars (n số nhiều): các thanh (socola)",
+          step2: "Dịch câu: Vào bữa sáng, Nam thường ăn hai ổ bánh mì và uống một ly sữa.",
+          step3: "Sau số từ 'two' phải là một danh từ đếm được số nhiều. Danh từ 'loaf' chuyển sang số nhiều quy tắc đuôi -f/fe đổi thành -ves -> 'loaves'.",
+          step4: "Nếu dùng 'piece' thì phải có dạng số nhiều là 'pieces'."
+        }
+      },
+      {
+        id: 10,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "Would you like ______ sugar with your coffee?",
+        qText: "Question 10:",
+        options: ["some", "any", "a", "little"],
+        correct: 0,
+        exp: {
+          step1: "A. some: dùng trong câu lời mời/đề nghị lịch sự\nB. any: dùng trong câu hỏi nghi vấn thông thường\nC. a: đi với N đếm được số ít (sugar không đếm được)\nD. little: hầu như không có (mang nghĩa tiêu cực)",
+          step2: "Dịch câu: Bạn có muốn thêm một chút đường vào cà phê không?",
+          step3: "Dù là câu hỏi, nhưng cấu trúc 'Would you like...?' là một lời mời/đề nghị lịch sự, do đó ta dùng 'some'.",
+          step4: "Không dùng 'any' cho lời mời lịch sự."
+        }
+      },
+      {
+        id: 11,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "Life in the big city is not ______ peaceful and interesting as life in the countryside.",
+        qText: "Question 11:",
+        options: ["as", "than", "more", "too"],
+        correct: 0,
+        exp: {
+          step1: "A. as: cấu trúc (not) as + Adj + as (không... bằng)\nB. than: dùng trong so sánh hơn\nC. more: dùng trong so sánh hơn\nD. too: quá...",
+          step2: "Dịch câu: Cuộc sống ở thành phố lớn không yên bình và thú vị bằng cuộc sống ở nông thôn.",
+          step3: "Cấu trúc so sánh ngang bằng dạng phủ định: 'not as/so + Adj + as'. Phía sau đã có 'as' nên chỗ trống cần điền 'as'.",
+          step4: "'than' và 'more' chỉ đi với so sánh hơn."
+        }
+      },
+      {
+        id: 12,
+        section: "II. MULTIPLE CHOICE (VOCABULARY & GRAMMAR)",
+        question: "No one else in the class plays the guitar ______ John.",
+        qText: "Question 12:",
+        options: ["as well", "as good as", "as well as", "so good as"],
+        correct: 2,
+        exp: {
+          step1: "A. as well: thiếu 'as' phía sau\nB. as good as: 'good' là tính từ, không bổ nghĩa cho động từ 'plays'\nC. as well as: 'well' là trạng từ bổ nghĩa cho động từ 'plays' -> ĐÚNG\nD. so good as: sai loại từ",
+          step2: "Dịch câu: Trong lớp không ai chơi đàn ghi-ta giỏi bằng John.",
+          step3: "'plays' là động từ thường nên cần một trạng từ ('well') để bổ nghĩa. Cấu trúc so sánh bằng với trạng từ là: 'as + Adv + as'.",
+          step4: "'good' là tính từ nên không dùng để bổ nghĩa trực tiếp cho động từ 'play'."
+        }
+      },
+
+      // ANNOUNCEMENT 1 (13-16)
+      {
+        id: 13,
+        section: "III. ANNOUNCEMENT READING (13 - 16)",
+        passage: "<strong>HEALTHY LIFESTYLE CAMPAIGN!</strong><br>Join us this Friday for (13)______ tips on staying fit. We will have (14)______ expert nutritionist to answer your questions on how (15)______ healthy. Learn how to prepare (16)______ meals every day!",
+        question: "Choose the correct option for blank (13):",
+        qText: "Question 13:",
+        options: ["a few", "a little", "a", "an"],
+        correct: 0,
+        exp: {
+          step1: "A. a few + N đếm được số nhiều: một vài\nB. a little + N không đếm được: một chút\nC. a + N đếm được số ít bắt đầu bằng phụ âm\nD. an + N đếm được số ít bắt đầu bằng nguyên âm",
+          step2: "Dịch: Hãy tham gia cùng chúng tôi vào thứ Sáu này để nhận một vài lời khuyên giữ dáng.",
+          step3: "'tips' là danh từ đếm được số nhiều (có 's') -> dùng 'a few'.",
+          step4: "'a little' đi với N không đếm được; 'a/an' chỉ đi với N số ít."
+        }
+      },
+      {
+        id: 14,
+        section: "III. ANNOUNCEMENT READING (13 - 16)",
+        question: "Choose the correct option for blank (14):",
+        qText: "Question 14:",
+        options: ["an", "a", "the", "no article"],
+        correct: 0,
+        exp: {
+          step1: "A. an: đi với N số ít bắt đầu bằng nguyên âm (e, u, i, a, o)\nB. a: đi với N số ít bắt đầu bằng phụ âm\nC. the: mạo từ xác định\nD. no article: không mạo từ",
+          step2: "Dịch: Chúng tôi sẽ có một chuyên gia dinh dưỡng để giải đáp các thắc mắc của bạn.",
+          step3: "Từ 'expert' bắt âm bằng nguyên âm /e/ ('expert nutritionist' - một chuyên gia dinh dưỡng chưa xác định) -> dùng mạo từ 'an'.",
+          step4: "Không dùng 'a' vì 'expert' bắt đầu bằng nguyên âm."
+        }
+      },
+      {
+        id: 15,
+        section: "III. ANNOUNCEMENT READING (13 - 16)",
+        question: "Choose the correct option for blank (15):",
+        qText: "Question 15:",
+        options: ["to keep", "keeping", "kept", "keep"],
+        correct: 0,
+        exp: {
+          step1: "A. to keep (to-V)\nB. keeping (V-ing)\nC. kept (V-ed)\nD. keep (V nguyen thể)",
+          step2: "Dịch: ...giải đáp các câu hỏi của bạn về cách giữ gìn sức khỏe.",
+          step3: "Cấu trúc Từ hỏi + To-V (How + to-V): chỉ cách thức thực hiện hành động.",
+          step4: "Sau 'how' trong ngữ cảnh này dùng động từ nguyên mẫu có 'to' (how to keep)."
+        }
+      },
+      {
+        id: 16,
+        section: "III. ANNOUNCEMENT READING (13 - 16)",
+        question: "Choose the correct option for blank (16):",
+        qText: "Question 16:",
+        options: ["balanced", "unhealthy", "sugary", "delicious"],
+        correct: 0,
+        exp: {
+          step1: "A. balanced (adj): cân bằng (balanced meals: bữa ăn cân bằng dinh dưỡng)\nB. unhealthy (adj): không lành mạnh\nC. sugary (adj): nhiều đường\nD. delicious (adj): ngon miệng",
+          step2: "Dịch: Học cách chuẩn bị các bữa ăn cân bằng dinh dưỡng mỗi ngày!",
+          step3: "Đang trong chiến dịch 'HEALTHY LIFESTYLE' (Lối sống lành mạnh) nên cụm từ chuẩn ngữ cảnh nhất là 'balanced meals'.",
+          step4: "'unhealthy' và 'sugary' đi ngược lại tiêu chí sống khỏe."
+        }
+      },
+
+      // LOGICAL ORDER & READING TEXT (17-18)
+      {
+        id: 17,
+        section: "IV. LOGICAL ORDER & CLOSING SENTENCE",
+        question: "Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><i>'I wanted to be healthier, so I changed my diet and started exercising. It was tough at first, but now I feel great. ...............'</i><br>a. In the beginning, I felt exhausted and wanted to quit.<br>b. Now, I feel stronger and more active than ever.<br>c. Over time, I felt more energetic and healthier.",
+        qText: "Question 17:",
+        options: ["b - a - c", "a - c - b", "c - b - a", "b - c - a"],
+        correct: 1,
+        exp: {
+          step1: "Phân tích trình tự thời gian:\na. In the beginning... (Mới đầu - giai đoạn bắt đầu)\nc. Over time... (Theo thời gian/Dần dần - giai đoạn chuyển biến)\nb. Now... (Hiện tại - kết quả hiện tại)",
+          step2: "Dịch: Ban đầu tôi kiệt sức (a) -> Dần dần tôi khỏe hơn (c) -> Bây giờ tôi tràn đầy năng lượng hơn bao giờ hết (b).",
+          step3: "Thứ tự hợp lý duy nhất theo tiến trình thời gian là a - c - b.",
+          step4: "Các phương án khác bị lộn xộn về mặt thời gian (ví dụ đưa 'Now' lên trước 'In the beginning')."
+        }
+      },
+      {
+        id: 18,
+        section: "IV. LOGICAL ORDER & CLOSING SENTENCE",
+        question: "Choose the sentence that most appropriately ends the text in Question 17.",
+        qText: "Question 18:",
+        options: [
+          "This experience taught me the importance of consistency.",
+          "I gave up after a week.",
+          "Drastic changes are always better than small ones.",
+          "I now encourage others to make similar changes."
+        ],
+        correct: 0,
+        exp: {
+          step1: "A. Trải nghiệm này dạy tôi tầm quan trọng của sự kiên trì.\nB. Tôi đã bỏ cuộc sau một tuần (mâu thuẫn với việc cảm thấy tốt).\nC. Thay đổi đột ngột luôn tốt hơn (không đúng thông điệp).\nD. Tôi khuyến khích người khác (chưa nhấn mạnh bài học cá nhân).",
+          step2: "Dịch câu kết: Trải nghiệm này đã dạy cho tôi biết tầm quan trọng của sự kiên trì/nhất quán.",
+          step3: "Đoạn văn kể về hành trình từ lúc khó khăn đến khi gặt hái kết quả tốt -> Kết bài đúc kết ra bài học là phù hợp nhất.",
+          step4: "Bỏ cuộc (B) bị ngược hoàn toàn với câu chuyện."
+        }
+      },
+
+      // CLOZE PASSAGE (19-24)
+      {
+        id: 19,
+        section: "V. CLOZE TEXT - THE STORY OF SANDWICH",
+        passage: "Sandwiches are common in many countries. But (19)______ did this strange name come from? The Earl of Sandwich (1718 – 1792) was an Englishman. He liked (20)______ cards. One night he played for hours and got very hungry, (21)______ he didn’t want to stop his card game. He asked for some roast meat (22)______ two pieces of bread. He ate the food (23)______ he played cards. People gave his name (24)______ this new kind of food.",
+        question: "Choose the correct option for blank (19):",
+        qText: "Question 19:",
+        options: ["what", "when", "where", "how"],
+        correct: 2,
+        exp: {
+          step1: "A. what: cái gì\nB. when: khi nào\nC. where: ở đâu (where... come from: từ đâu đến)\nD. how: như thế nào",
+          step2: "Dịch: Nhưng cái tên kỳ lạ này bắt nguồn từ đâu?",
+          step3: "Cấu trúc hỏi nguồn gốc xuất xứ: 'Where did... come from?'.",
+          step4: "'what/when/how' không đi kèm với cấu trúc nguồn gốc này."
+        }
+      },
+      {
+        id: 20,
+        section: "V. CLOZE TEXT - THE STORY OF SANDWICH",
+        question: "Choose the correct option for blank (20):",
+        qText: "Question 20:",
+        options: ["play", "played", "plays", "playing"],
+        correct: 3,
+        exp: {
+          step1: "A. play (V nguyên thể)\nB. played (V quá khứ)\nC. plays (V chia số ít)\nD. playing (V-ing)",
+          step2: "Dịch: Ông ấy thích chơi bài.",
+          step3: "Sau động từ 'like' tả sở thích ta dùng V-ing -> 'liked playing'.",
+          step4: "Không dùng dạng nguyên thể hoặc quá khứ sau động từ chỉ sở thích 'like'."
+        }
+      },
+      {
+        id: 21,
+        section: "V. CLOZE TEXT - THE STORY OF SANDWICH",
+        question: "Choose the correct option for blank (21):",
+        qText: "Question 21:",
+        options: ["so", "moreover", "but", "because"],
+        correct: 2,
+        exp: {
+          step1: "A. so: vì vậy\nB. moreover: hơn nữa\nC. but: nhưng (chỉ sự đối lập)\nD. because: bởi vì",
+          step2: "Dịch: Một đêm ông chơi suốt nhiều giờ và rất đói, NHƯNG ông không muốn dừng ván bài lại.",
+          step3: "Hai vế thể hiện sự tương phản (đói bụng vs không muốn ngừng chơi) -> dùng liên từ 'but'.",
+          step4: "'so' thể hiện kết quả, 'because' thể hiện nguyên nhân -> không đúng ngữ cảnh."
+        }
+      },
+      {
+        id: 22,
+        section: "V. CLOZE TEXT - THE STORY OF SANDWICH",
+        question: "Choose the correct option for blank (22):",
+        qText: "Question 22:",
+        options: ["for", "between", "on", "among"],
+        correct: 1,
+        exp: {
+          step1: "A. for: cho/để\nB. between: ở giữa (2 vật)\nC. on: trên\nD. among: giữa (nhiều vật)",
+          step2: "Dịch: Ông yêu cầu một ít thịt nướng nằm ở GIỮA hai lát bánh mì.",
+          step3: "'between ... two pieces' (ở giữa 2 lát bánh mì) mô tả chính xác cấu tạo của bánh sandwich.",
+          step4: "'among' chỉ dùng cho nhóm từ 3 đối tượng trở lên."
+        }
+      },
+      {
+        id: 23,
+        section: "V. CLOZE TEXT - THE STORY OF SANDWICH",
+        question: "Choose the correct option for blank (23):",
+        qText: "Question 23:",
+        options: ["while", "until", "after", "before"],
+        correct: 0,
+        exp: {
+          step1: "A. while: trong khi (diễn tả 2 hành động song song)\nB. until: cho đến khi\nC. after: sau khi\nD. before: trước khi",
+          step2: "Dịch: Ông vừa ăn món ăn đó TRONG KHI vừa chơi bài.",
+          step3: "Diễn tả hai hành động diễn ra đồng thời (ăn mì/thịt và chơi bài) -> dùng 'while'.",
+          step4: "'after/before' chỉ thứ tự trước sau, không đúng với việc ông ăn ngay tại bàn chơi bài."
+        }
+      },
+      {
+        id: 24,
+        section: "V. CLOZE TEXT - THE STORY OF SANDWICH",
+        question: "Choose the correct option for blank (24):",
+        qText: "Question 24:",
+        options: ["to", "for", "from", "with"],
+        correct: 0,
+        exp: {
+          step1: "A. to: give name to sth (đặt tên cho cái gì)\nB. for: cho\nC. from: từ\nD. with: với",
+          step2: "Dịch: Mọi người đã lấy tên của ông đặt cho món ăn mới này.",
+          step3: "Cấu trúc: 'give one's name to something' (gắn/đặt tên của ai cho cái gì).",
+          step4: "Các giới từ khác không tạo thành cụm từ cố định này."
+        }
+      },
+
+      // REWRITING & CUES (25-28)
+      {
+        id: 25,
+        section: "VI. SENTENCE TRANSFORMATION & CUES",
+        question: "Mark the letter A, B, C or D to indicate the sentence that is closest in meaning to the original:<br><i>'I go to the supermarket. I want to buy some food.'</i>",
+        qText: "Question 25:",
+        options: [
+          "I go to the supermarket to buy some food.",
+          "I go to the supermarket for buy some food.",
+          "Because I go to the supermarket, I’ll buy some food.",
+          "If I go to the supermarket, I buy some food."
+        ],
+        correct: 0,
+        exp: {
+          step1: "A. I go to the supermarket to buy some food. (ĐÚNG)\nB. for buy (SAI: phải là 'for buying')\nC. Because... (SAI nghĩa)\nD. If... (SAI nghĩa)",
+          step2: "Dịch câu gốc: Tôi đi siêu thị. Tôi muốn mua một ít thực phẩm.",
+          step3: "Sử dụng To-V (động từ chỉ mục đích): 'go to... to buy...' (đi đến... để mua...).",
+          step4: "'for' + V-ing chứ không đi với V nguyên thể."
+        }
+      },
+      {
+        id: 26,
+        section: "VI. SENTENCE TRANSFORMATION & CUES",
+        question: "Mark the letter A, B, C or D to indicate the sentence that is closest in meaning to the original:<br><i>'Hanoi City isn’t as big as Ho Chi Minh City.'</i>",
+        qText: "Question 26:",
+        options: [
+          "Ho Chi Minh City is smaller than Hanoi.",
+          "Ho Chi Minh City is bigger than Hanoi City.",
+          "Hanoi City is bigger than Ho Chi Minh City.",
+          "Ho Chi Minh City is as big as Hanoi."
+        ],
+        correct: 1,
+        exp: {
+          step1: "Câu gốc: Hà Nội không lớn bằng Thành phố Hồ Chí Minh.\n-> Tương đương: Thành phố Hồ Chí Minh lớn hơn Hà Nội.",
+          step2: "A. TPHCM nhỏ hơn Hà Nội (Sai)\nB. TPHCM lớn hơn Hà Nội (ĐÚNG)\nC. Hà Nội lớn hơn TPHCM (Sai)\nD. TPHCM bằng Hà Nội (Sai)",
+          step3: "Cấu trúc không bằng 'not as Adj as' viết lại thành so sánh hơn 'bigger than' cho đối tượng thứ 2.",
+          step4: "Đảm bảo đúng nguyên tắc logic nghĩa của câu."
+        }
+      },
+      {
+        id: 27,
+        section: "VI. SENTENCE TRANSFORMATION & CUES",
+        question: "Mark the sentence that is best made from the given cues:<br><i>'How many / egg / you / need / make / birthday cake //?'</i>",
+        qText: "Question 27:",
+        options: [
+          "How much eggs do you need for making a birthday cake?",
+          "How many eggs do you need to make a birthday cake?",
+          "How much eggs do you need to make a birthday cake?",
+          "How many eggs need you for making a birthday cake?"
+        ],
+        correct: 1,
+        exp: {
+          step1: "Phân tích từ gợi ý:\n- 'egg' là danh từ đếm được số nhiều -> 'How many eggs'\n- Trợ động từ câu hỏi hiện tại đơn: 'do you need'\n- Chỉ mục đích: 'to make a birthday cake'",
+          step2: "Dịch: Bạn cần bao nhiêu quả trứng để làm một chiếc bánh sinh nhật?",
+          step3: "Đáp án B đáp ứng hoàn hảo cấu trúc ngữ pháp: How many + N(s) + do/does + S + V + to-V...?",
+          step4: "A và C dùng 'How much' với 'eggs' là sai."
+        }
+      },
+      {
+        id: 28,
+        section: "VI. SENTENCE TRANSFORMATION & CUES",
+        question: "Mark the sentence that is best made from the given cues:<br><i>'She/ not/ go/ school/ because/ rain/ heavily/ yesterday /./'</i>",
+        qText: "Question 28:",
+        options: [
+          "She not go to school because it rained heavily yesterday.",
+          "She didn't go to school because it rained heavily yesterday.",
+          "She did not go to school because raining heavily yesterday.",
+          "She didn't went to school because it rained heavily yesterday."
+        ],
+        correct: 1,
+        exp: {
+          step1: "Có dấu hiệu thời gian 'yesterday' -> Thì Quá khứ đơn.\n- Phủ định quá khứ đơn: S + didn't + V(nguyên thể) -> 'She didn't go'\n- Mệnh đề nguyên nhân: 'because it rained heavily'",
+          step2: "Dịch: Hôm qua cô ấy không đi học vì trời mưa rất to.",
+          step3: "Đáp án B chia đúng thì quá khứ đơn ở cả 2 vế.",
+          step4: "D sai vì sau 'didn't' lại dùng 'went' (quá khứ của go); A thiếu trợ động từ."
+        }
+      },
+
+      // SIGNS & NOTICES (29-30)
+      {
+        id: 29,
+        section: "VII. SIGNS & NOTICES",
+        question: "What does the notice say?",
+        customVisual: `
+          <div class="sign-display">
+            <div class="notice-board">
+              <div class="notice-head">EXAMINATION IN PROGRESS</div>
+              <div class="notice-body">PLEASE SILENCE YOUR PHONES & REMAIN QUIET</div>
+            </div>
+          </div>
+        `,
+        qText: "Question 29:",
+        options: [
+          "You mustn't ask questions to the examiner.",
+          "Please respect others and remain quiet during the examination.",
+          "Do not talk to the teacher.",
+          "You are allowed to bring your own materials to share with others during the examination."
+        ],
+        correct: 1,
+        exp: {
+          step1: "Phân tích biển báo: 'EXAMINATION IN PROGRESS - PLEASE SILENCE YOUR PHONES & REMAIN QUIET' (Đang trong giờ thi - Vui lòng tắt tiếng điện thoại và giữ trật tự).",
+          step2: "A. Bạn không được hỏi giám thị.\nB. Vui lòng tôn trọng người khác và giữ trật tự trong suốt kỳ thi. (ĐÚNG)\nC. Không nói chuyện với giáo viên.\nD. Cho phép mang tài liệu.",
+          step3: "'remain quiet' trong biển báo tương đương với 'remain quiet during the examination' trong đáp án B.",
+          step4: "Các phương án khác đưa ra quy định không có trong biển báo."
+        }
+      },
+      {
+        id: 30,
+        section: "VII. SIGNS & NOTICES",
+        question: "What does the notice say?",
+        customVisual: `
+          <div class="sign-display">
+            <div class="grass-sign">
+              <span class="icon-no">🚫🌿</span>
+              <span class="sign-text">PLEASE KEEP OFF THE GRASS</span>
+            </div>
+          </div>
+        `,
+        qText: "Question 30:",
+        options: [
+          "You can walk on the grass and play games there.",
+          "The grass should be kept clean and free of trash.",
+          "You should not walk on the grass to help keep it healthy.",
+          "The grass is for sitting and relaxing only."
+        ],
+        correct: 2,
+        exp: {
+          step1: "Phân tích biển báo: 'KEEP OFF THE GRASS' (Không giẫm lên cỏ).",
+          step2: "A. Được đi trên cỏ (Sai)\nB. Dọn rác trên cỏ (Sai)\nC. Bạn không nên đi trên cỏ để giữ cho cỏ phát triển tốt. (ĐÚNG)\nD. Cỏ chỉ để ngồi (Sai)",
+          step3: "Cụm từ 'keep off' có nghĩa là tránh xa/không giẫm đạp lên.",
+          step4: "Đáp án C diễn giải đúng ý nghĩa của biển báo cấm giẫm lên cỏ."
+        }
+      },
+
+      // READING COMPREHENSION (31-36)
+      {
+        id: 31,
+        section: "VIII. READING COMPREHENSION - MUSIC & ARTS",
+        passage: "Music and arts have always been important in human life, bringing joy, meaning, and connection to people everywhere. Music allows us to express emotions and share ideas. For example, composers like Ludwig van Beethoven and Wolfgang Amadeus Mozart created classical music that has been enjoyed for hundreds of years. Their works are still played in concerts and loved by people around the world.<br><br>Art, such as painting and sculpture, helps us understand the world and preserve history. During the Renaissance, artists like Leonardo da Vinci and Michelangelo made incredible paintings and statues that showed creativity and skill. Their art is still admired today in museums and galleries.<br><br>In modern times, music festivals and art exhibitions are ways for people from different countries to come together. Events like the Glastonbury Music Festival in England and the Venice Biennale in Italy show music and art from many cultures. These activities help people share their ideas, understand each other, and celebrate the beauty of creativity.",
+        question: "What is said about classical music in the passage?",
+        qText: "Question 31:",
+        options: [
+          "It is enjoyed for only a short time.",
+          "It has been enjoyed for hundreds of years.",
+          "It is only played in music schools.",
+          "It is no longer played today."
+        ],
+        correct: 1,
+        exp: {
+          step1: "Tìm thông tin trong bài: Đoạn 1 viết 'created classical music that has been enjoyed for hundreds of years.'",
+          step2: "Dịch: Nhạc cổ điển đã được thưởng thức trong hàng trăm năm.",
+          step3: "Thông tin trùng khớp 100% với đáp án B.",
+          step4: "A sai vì bảo 'short time'; D sai vì bài nói 'still played in concerts'."
+        }
+      },
+      {
+        id: 32,
+        section: "VIII. READING COMPREHENSION - MUSIC & ARTS",
+        question: "What is special about Beethoven and Mozart?",
+        qText: "Question 32:",
+        options: [
+          "They were famous Renaissance painters.",
+          "They created classical music that is still loved today.",
+          "They were known for organizing music festivals.",
+          "They made sculptures displayed in galleries."
+        ],
+        correct: 1,
+        exp: {
+          step1: "Tìm trong bài: 'composers like Ludwig van Beethoven and Wolfgang Amadeus Mozart created classical music... loved by people around the world.'",
+          step2: "Dịch: Họ là những nhà soạn nhạc đã tạo ra âm nhạc cổ điển vẫn được yêu thích ngày nay.",
+          step3: "Đáp án B nêu chính xác vai trò nhà soạn nhạc của họ.",
+          step4: "A sai vì họ không phải painter (họa sĩ); D sai vì họ không làm sculpture (tượng)."
+        }
+      },
+      {
+        id: 33,
+        section: "VIII. READING COMPREHENSION - MUSIC & ARTS",
+        question: "Which of the following artists is associated with the Renaissance period?",
+        qText: "Question 33:",
+        options: ["Beethoven", "Leonardo da Vinci", "Claude Monet", "Pablo Picasso"],
+        correct: 1,
+        exp: {
+          step1: "Tìm trong bài: Đoạn 2 ghi 'During the Renaissance, artists like Leonardo da Vinci and Michelangelo...'",
+          step2: "Dịch: Trong thời kỳ Phục hưng, các nghệ sĩ như Leonardo da Vinci...",
+          step3: "Đáp án B Leonardo da Vinci được nhắc trực tiếp trong đoạn Phục hưng (Renaissance).",
+          step4: "Beethoven là nhà soạn nhạc; Monet và Picasso không có trong bài."
+        }
+      },
+      {
+        id: 34,
+        section: "VIII. READING COMPREHENSION - MUSIC & ARTS",
+        question: "What do modern music festivals and art exhibitions show?",
+        qText: "Question 34:",
+        options: [
+          "The skill of Renaissance artists",
+          "The importance of museums and galleries",
+          "The diversity of cultures and ideas",
+          "The history of music and arts"
+        ],
+        correct: 2,
+        exp: {
+          step1: "Tìm trong bài: Đoạn 3 ghi 'show music and art from many cultures. These activities help people share their ideas...'",
+          step2: "Dịch: Cho thấy sự đa dạng của các nền văn hóa và ý tưởng.",
+          step3: "Đáp án C 'diversity of cultures and ideas' phản ánh đúng ý 'from many cultures' và 'share ideas'.",
+          step4: "Các phương án khác không phải trọng tâm đoạn 3."
+        }
+      },
+      {
+        id: 35,
+        section: "VIII. READING COMPREHENSION - MUSIC & ARTS",
+        question: "What is the CLOSEST meaning of 'creativity' as used in the passage?",
+        qText: "Question 35:",
+        options: ["Boredom", "Imagination", "Hard work", "Simplicity"],
+        correct: 1,
+        exp: {
+          step1: "A. Boredom (n): sự chán nản\nB. Imagination (n): trí tưởng tượng / sức sáng tạo\nC. Hard work (n): sự chăm chỉ\nD. Simplicity (n): sự đơn giản",
+          step2: "Dịch: 'creativity' nghĩa là sự sáng tạo, gần nghĩa nhất với 'imagination' (trí tưởng tượng).",
+          step3: "Nghệ thuật đòi hỏi sự sáng tạo (creativity = imagination).",
+          step4: "'boredom' bị trái nghĩa hoàn toàn."
+        }
+      },
+      {
+        id: 36,
+        section: "VIII. READING COMPREHENSION - MUSIC & ARTS",
+        question: "What is the OPPOSITE of 'admired' as used in the passage?",
+        qText: "Question 36:",
+        options: ["Hated", "Loved", "Praised", "Valued"],
+        correct: 0,
+        exp: {
+          step1: "Từ gốc: 'admired' (được ngưỡng mộ/khen ngợi).\nTìm từ TRÁI NGHĨA (OPPOSITE):\nA. Hated: bị ghét (TRÁI NGHĨA)\nB. Loved: được yêu thích (Đồng nghĩa)\nC. Praised: được khen (Đồng nghĩa)\nD. Valued: được coi trọng (Đồng nghĩa)",
+          step2: "Dịch: Trái nghĩa với 'được ngưỡng mộ' là 'bị ghét/ghét bỏ' (Hated).",
+          step3: "Đáp án A 'Hated' chính xác là từ trái nghĩa.",
+          step4: "Chú ý đề bài hỏi từ TRÁI NGHĨA (OPPOSITE) chứ không phải từ đồng nghĩa."
+        }
+      },
+
+      // GAP FILL SENTENCES (37-40)
+      {
+        id: 37,
+        section: "IX. SENTENCE FILLING - COMMUNITY SERVICE",
+        passage: "Community services play an important role in improving society. Volunteers help in various areas, such as assisting the elderly and providing educational support to children. These services (37)______. For example, many volunteers organize free tutoring or donate supplies. Environmental services (38)______, such as cleaning up public spaces and planting trees. Community service projects (39)______. They help build connections and promote social well-being. (40)______ to join these activities.<br><br><b>Các cụm từ cho sẵn:</b><br>A. It is important to encourage more people<br>B. bring people together for common causes<br>C. include efforts to protect nature<br>D. help strengthen social bonds",
+        question: "Mark the letter A, B, C or D to fit blank (37):",
+        qText: "Question 37:",
+        options: [
+          "It is important to encourage more people",
+          "bring people together for common causes",
+          "include efforts to protect nature",
+          "help strengthen social bonds"
+        ],
+        correct: 1,
+        exp: {
+          step1: "Phân tích ngữ cảnh (37): Sau chủ ngữ 'These services', cần một động từ chia số nhiều. 'These services bring people together for common causes' (Các dịch vụ này kết nối mọi người vì mục tiêu chung).",
+          step2: "Dịch: Các dịch vụ này kết nối mọi người lại với nhau vì những mục đích chung.",
+          step3: "Đáp án B phù hợp nhất về mặt ngữ pháp và dẫn dắt cho ví dụ 'organize free tutoring' ở sau.",
+          step4: "Đáp án C dành cho dịch vụ môi trường ở câu 38."
+        }
+      },
+      {
+        id: 38,
+        section: "IX. SENTENCE FILLING - COMMUNITY SERVICE",
+        question: "Mark the letter A, B, C or D to fit blank (38):",
+        qText: "Question 38:",
+        options: [
+          "It is important to encourage more people",
+          "bring people together for common causes",
+          "include efforts to protect nature",
+          "help strengthen social bonds"
+        ],
+        correct: 2,
+        exp: {
+          step1: "Phân tích ngữ cảnh (38): Đang nói về 'Environmental services' (Các dịch vụ môi trường) -> liên quan đến bảo vệ thiên nhiên.",
+          step2: "Dịch: Các dịch vụ môi trường bao gồm những nỗ lực bảo vệ thiên nhiên, chẳng hạn như dọn dẹp nơi công cộng và trồng cây.",
+          step3: "Cụm 'include efforts to protect nature' (C) trùng khớp hoàn toàn với ngữ cảnh môi trường.",
+          step4: "Các phương án khác không đề cập đến thiên nhiên/môi trường."
+        }
+      },
+      {
+        id: 39,
+        section: "IX. SENTENCE FILLING - COMMUNITY SERVICE",
+        question: "Mark the letter A, B, C or D to fit blank (39):",
+        qText: "Question 39:",
+        options: [
+          "It is important to encourage more people",
+          "bring people together for common causes",
+          "include efforts to protect nature",
+          "help strengthen social bonds"
+        ],
+        correct: 3,
+        exp: {
+          step1: "Phân tích ngữ cảnh (39): Phía sau có câu 'They help build connections and promote social well-being' (Chúng giúp xây dựng mối quan hệ và nâng cao phúc lợi xã hội).",
+          step2: "Dịch: Các dự án phục vụ cộng đồng giúp củng cố mối liên kết xã hội.",
+          step3: "Cụm 'help strengthen social bonds' (D) đồng nhất ý nghĩa với 'build connections'.",
+          step4: "Cơ chế nối từ logic tạo nên tính liên kết chặt chẽ cho đoạn văn."
+        }
+      },
+      {
+        id: 40,
+        section: "IX. SENTENCE FILLING - COMMUNITY SERVICE",
+        question: "Mark the letter A, B, C or D to fit blank (40):",
+        qText: "Question 40:",
+        options: [
+          "It is important to encourage more people",
+          "bring people together for common causes",
+          "include efforts to protect nature",
+          "help strengthen social bonds"
+        ],
+        correct: 0,
+        exp: {
+          step1: "Phân tích ngữ cảnh (40): Đứng ở đầu câu kết đoạn văn. Phía sau là 'to join these activities'.",
+          step2: "Dịch: Điều quan trọng là phải khuyến khích thêm nhiều người tham gia vào các hoạt động này.",
+          step3: "Cụm 'It is important to encourage more people' (A) đứng làm chủ ngữ giả tạo thành câu hoàn chỉnh kết thúc đoạn kêu gọi.",
+          step4: "Đây là câu duy nhất có cấu trúc mở đầu làm chủ ngữ cho vế 'to join...' phía sau."
+        }
+      }
+    ];
+
+    /* ==================== STATE MANAGEMENT & RENDER ==================== */
+    let questions = [];
+    let userAnswers = {};
+
+    // Shuffle Array Utility
+    function shuffleArray(array) {
+      let arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Initialize Quiz & Shuffle Options dynamically on load
+    function initQuiz() {
+      questions = rawQuestionsData.map(q => {
+        // Map options with original index
+        let optionsWithMeta = q.options.map((opt, idx) => ({
+          text: opt,
+          isCorrect: idx === q.correct
+        }));
+
+        // Shuffle options
+        let shuffled = shuffleArray(optionsWithMeta);
+        let newCorrectIndex = shuffled.findIndex(item => item.isCorrect);
+
+        return {
+          ...q,
+          shuffledOptions: shuffled.map(item => item.text),
+          correct: newCorrectIndex
+        };
+      });
+
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      let currentSection = "";
+
+      questions.forEach((q, index) => {
+        // Render Section Header if new
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          const sectionDiv = document.createElement('div');
+          sectionDiv.className = 'section-card';
+          sectionDiv.innerHTML = currentSection;
+          container.appendChild(sectionDiv);
+        }
+
+        const qCard = document.createElement('div');
+        qCard.className = 'question-card';
+        qCard.id = `q-card-${q.id}`;
+
+        let passageHTML = q.passage ? `<div class="passage-box">${q.passage}</div>` : '';
+        let visualHTML = q.customVisual ? q.customVisual : '';
+
+        const prefixes = ['A', 'B', 'C', 'D'];
+
+        let optionsHTML = q.shuffledOptions.map((opt, optIdx) => `
+          <button class="option-btn" id="opt-${q.id}-${optIdx}" onclick="selectOption(${index}, ${optIdx})">
+            <span class="option-prefix">${prefixes[optIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <span class="question-number">${q.qText}</span>
+          ${passageHTML}
+          ${visualHTML}
+          <div class="question-text">${q.question}</div>
+          <div class="options-grid">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-box" id="exp-${q.id}">
+            <div class="exp-header">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+            <div class="exp-step"><strong>1. Phân tích chi tiết:</strong><br>${q.exp.step1.replace(/\n/g, '<br>')}</div>
+            <div class="exp-step"><strong>2. Dịch nghĩa câu:</strong> ${q.exp.step2}</div>
+            <div class="exp-step"><strong>3. Vì sao chọn đáp án đúng?</strong> ${q.exp.step3}</div>
+            <div class="exp-step"><strong>4. Vì sao các đáp án khác sai?</strong> ${q.exp.step4}</div>
+          </div>
+        `;
+
+        container.appendChild(qCard);
+      });
+    }
+
+    /* ==================== INTERACTION LOGIC ==================== */
+    function selectOption(qIndex, optIndex) {
+      const q = questions[qIndex];
+      
+      // If already answered, ignore further clicks
+      if (userAnswers[q.id] !== undefined) return;
+
+      userAnswers[q.id] = optIndex;
+
+      const isCorrect = (optIndex === q.correct);
+
+      // Disable buttons for this question & highlight right/wrong
+      q.shuffledOptions.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${q.id}-${idx}`);
+        btn.disabled = true;
+
+        if (idx === q.correct) {
+          btn.classList.add('correct');
+        } else if (idx === optIndex && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      // Reveal explanation immediately
+      const expBox = document.getElementById(`exp-${q.id}`);
+      expBox.style.display = 'block';
+
+      // Play Sound & Effects
+      if (isCorrect) {
+        playCorrectSound();
+        triggerConfetti();
+      } else {
+        playWrongSound();
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = questions.length;
+      const percentage = (answeredCount / total) * 100;
+
+      document.getElementById('progress-fill').style.width = `${percentage}%`;
+      document.getElementById('score-counter').innerText = `Đã làm: ${answeredCount}/${total}`;
+    }
+
+    /* ==================== SUBMIT & RESULT MODAL ==================== */
+    function submitExam() {
+      const answeredCount = Object.keys(userAnswers).length;
+      if (answeredCount < questions.length) {
+        if (!confirm(`Con mới làm ${answeredCount}/${questions.length} câu. Con có chắc chắn muốn nộp bài ngay không?`)) {
+          return;
+        }
+      }
+
+      let correctCount = 0;
+      questions.forEach((q) => {
+        if (userAnswers[q.id] === q.correct) {
+          correctCount++;
+        }
+      });
+
+      const percentage = (correctCount / questions.length) * 100;
+      document.getElementById('final-score').innerText = correctCount;
+
+      let feedback = "";
+      if (percentage < 50) {
+        feedback = "“Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+      } else if (percentage <= 80) {
+        feedback = "“Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+      } else {
+        feedback = "“Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!”";
+      }
+
+      document.getElementById('teacher-feedback-text').innerText = feedback;
+      document.getElementById('result-modal').style.display = 'flex';
+
+      if (percentage >= 80) {
+        triggerConfetti();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('result-modal').style.display = 'none';
+    }
+
+    // Initialize Quiz on load
+    window.onload = initQuiz;
+  </script>
+</body>
+</html>
+```eof
+
+### Features Included:
+1. **Visual & Theme Alignment**: Animated colorful pastel gradient background combined with SVG float animations (stars, clouds, paws).
+2. **Duolingo/Gamification Card Style**: Rounded 3D buttons with active scale transforms, custom CSS examination & grass signs for Questions 29 & 30.
+3. **Phonetics Underlining**: Exact `<u>` underline rendering on phonetic sounds.
+4. **Web Audio API**: Built-in sound synthesis for correct chime ("Ding") and incorrect buzzer sound without relying on external assets.
+5. **Canvas Confetti**: Triggered automatically on every correct answer and high-score submission.
+6. **Data Integrity**: Contains 100% of the original exam content without truncation or placeholders.
+7. **Instant Detailed Explanations**: 4-step detailed breakdown (Vocabulary, Sentence Translation, Correct Answer Logic, Incorrect Options Analysis) displayed right below each question upon clicking an answer.
+8. **Automated Option Shuffling**: Options are randomized on every page load while correctly tracking answer validity.
+9. **Final Grading & Customized Encouragement**: Score dialog with score percentage feedback directly from *Ms Lê Hằng English*.
